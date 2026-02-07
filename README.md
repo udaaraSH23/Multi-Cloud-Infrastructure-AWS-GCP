@@ -53,19 +53,19 @@ The infrastructure is divided into two primary modules:
 *   **SSH Key**: A local public/private key pair (default: `~/.ssh/id_ed25519.pub`).
 
 ### 2. Configuration
-Create a `terraform.tfvars` file to secure your custom configuration. You can start from the example:
+Run the interactive setup script to generate your configuration file:
 
+```bash
+./setup.sh
+```
+
+This will prompt you for your GCP Project ID, regions, and SSH key path, and automatically create the `terraform.tfvars` file.
+
+Alternatively, you can manually copy the example file:
 ```bash
 cp terraform.tfvars.example terraform.tfvars
 ```
-
-Edit `terraform.tfvars` with your specific values:
-```hcl
-env                 = "dev"                 # Environment tag
-gcp_project_id      = "my-gcp-project-id"   # Your GCP Project ID
-ssh_public_key_path = "~/.ssh/id_rsa.pub"   # Path to your public key
-ssh_username        = "admin"               # User to create on VMs
-```
+And edit it with your values.
 
 ### 3. Terraform Workflow
 
